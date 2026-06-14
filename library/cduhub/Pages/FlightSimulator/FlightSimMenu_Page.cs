@@ -24,6 +24,7 @@ namespace Cduhub.Pages.FlightSimulator
                 .Centred("<green>FLIGHT SIMULATORS")
                 .LeftLabel(1, ">FENIX")
                 .LeftLabel(2, ">SIMBRIDGE")
+                .LeftLabel(3, ">MADDOG")
                 .RightLabel(1, "X-PLANE 12<")
                 .RightLabel(2, "TOLISS<")
                 .RightLabel(3, "PASSTHRU<")
@@ -35,6 +36,7 @@ namespace Cduhub.Pages.FlightSimulator
             switch(commonKey) {
                 case CommonCduKey.LineSelectLeft1:   _Hub.CreateAndSelectPage<FenixMenu_Page>(); break;
                 case CommonCduKey.LineSelectLeft2:   _Hub.CreateAndSelectPage<SimBridgeMenu_Page>(); break;
+                case CommonCduKey.LineSelectLeft3:   _Hub.CreateAndSelectPage<MaddogMenu_Page>(); break;
                 case CommonCduKey.LineSelectRight1:  _Hub.CreateAndSelectPage<XPlaneMenu_Page>(); break;
                 case CommonCduKey.LineSelectRight2:  _Hub.CreateAndSelectPage<ToLissMenu_Page>(); break;
                 case CommonCduKey.LineSelectRight3:  _Hub.CreateAndSelectPage<PassthruMenu_Page>(); break;

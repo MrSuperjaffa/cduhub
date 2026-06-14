@@ -19,7 +19,7 @@ namespace Cduhub.Config
     {
         public override string GetName() => "cduhub-settings";
 
-        public override int GetCurrentVersion() => 4;
+        public override int GetCurrentVersion() => 5;
 
         public class OffsetSettings
         {
@@ -51,5 +51,12 @@ namespace Cduhub.Config
         }
 
         public PluginSettings Plugin { get; set; } = new PluginSettings();
+
+        public class SimConnectSettings
+        {
+            public string DllPath { get; set; } = "";
+        }
+
+        public SimConnectSettings SimConnect { get; set; } = new SimConnectSettings();
     }
 }

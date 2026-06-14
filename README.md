@@ -113,6 +113,37 @@ Known issues:
 
 
 
+### MSFS2020 / 2024: Leonardo Maddog
+
+CDU Hub can read the Leonardo Maddog captain and first-officer FMS displays
+directly from the aircraft's SimConnect Client Data blocks:
+
+* `MaddogX CDU1 Data Atrb` for the captain FMS.
+* `MaddogX CDU2 Data Atrb` for the first-officer FMS.
+
+The client data includes characters, colour attributes and small-font flags.
+Key presses are written to Maddog's native FMS event LVars:
+
+* `L:CM1_FMS_event` for the captain FMS.
+* `L:CM2_FMS_event` for the first-officer FMS.
+
+The EXEC lamp is read from Maddog's annunciator LVars:
+
+* `L:CM1_FMS_exec_adv1` for the captain FMS.
+* `L:CM2_FMS_exec_adv1` for the first-officer FMS.
+
+You can flip between the two FMS displays using the BRT button and jump back to
+the CDU Hub menu using the DIM button.
+
+CDU Hub auto-detects `SimConnect.dll` from MSFS entries under
+`HKEY_CURRENT_USER\System\GameConfigStore\Children`, using `MatchedExeFullPath`
+to find the simulator folder. If required, edit `cduhub-settings.json` and set
+`SimConnect.DllPath` to either the full `SimConnect.dll` path or the folder that
+contains it. Display data is polled from Maddog client data by the Maddog
+`POLL MS` setting, which defaults to 250 ms.
+
+
+
 ### X-Plane: ToLiss
 
 This uses ToLiss's custom datarefs to read and control the pilot and first-officer
